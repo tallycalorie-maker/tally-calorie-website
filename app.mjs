@@ -49,9 +49,9 @@ $('waitlistForm').addEventListener('submit',event=>{
  if(!$('waitlistForm').reportValidity())return;
  const email=$('waitlistEmail').value.trim();
  if(email.length>254||/[\r\n]/.test(email)){$('waitlistStatus').textContent='Enter a valid email address.';return;}
- if(!$('waitlistConsent').checked){$('waitlistStatus').textContent='Please confirm you want to receive one launch update.';return;}
- const subject=encodeURIComponent('Tally Calorie launch update request');
- const body=encodeURIComponent(`Please add ${email} to the Tally Calorie Android launch update list. I understand that I can ask to be removed at any time.`);
+ if(!$('waitlistConsent').checked){$('waitlistStatus').textContent='Please confirm you want to receive one app update.';return;}
+ const subject=encodeURIComponent('Tally Calorie app update request');
+ const body=encodeURIComponent(`Please add ${email} to the Tally Calorie Android app update list. I understand that I can ask to be removed at any time.`);
  $('waitlistStatus').textContent='Your email app should open with your request. Tap Send to join; you are not added until the message reaches us.';
  window.location.href=`mailto:tallycalorie@gmail.com?subject=${subject}&body=${body}`;
 });
@@ -66,3 +66,4 @@ window.addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnima
 window.addEventListener('resize',updateScroll);
 if('IntersectionObserver' in window){document.documentElement.classList.add('enhanced');const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}},{threshold:.08});document.querySelectorAll('.reveal').forEach(element=>observer.observe(element));}
 renderMeals();renderDiary();renderNutrients('macro');renderHistory('week');renderProtein();updateMotion();
+
